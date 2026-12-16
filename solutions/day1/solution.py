@@ -1,4 +1,5 @@
 import heapq
+from pathlib import Path
 
 #Day1 solutions (:
 
@@ -30,7 +31,7 @@ def solution(ids_as_str: str) -> int:
         result *= frequency
     return result
 
-day1_ids = """
+day1_ids_example = """
 57
 57
 55
@@ -55,4 +56,10 @@ day1_ids = """
 """
 
 if __name__ == "__main__":
-    print(solution(day1_ids))
+    print(solution(day1_ids_example))
+    BASE_DIR = Path(__file__).parent
+    puzzle_input_file_path = BASE_DIR / "puzzle_input.txt"
+    with open(puzzle_input_file_path, "r") as puzzle_file:
+        puzzle_input = puzzle_file.read()
+    print("Puzzle solution part 1")
+    print(solution(puzzle_input))

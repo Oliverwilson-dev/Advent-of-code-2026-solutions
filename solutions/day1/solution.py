@@ -1,0 +1,58 @@
+import heapq
+
+#Day1 solutions (:
+
+def solution(ids_as_str: str) -> int:
+    try:
+        ids: list[int] = [int(x) for x in ids_as_str.strip().splitlines()]
+    except ValueError:
+        print("Fatal error: ValueError")
+        #returns -1 on failure
+        return -1
+    #id->frequency
+    frequency_lookup: dict[int, int] = {}
+    for id in ids:
+        if id in frequency_lookup:
+            frequency_lookup[id] += 1
+        else:
+            frequency_lookup[id] = 1
+    heap = []
+    for id, frequency in frequency_lookup.items():
+        #frequency goes first since we want the heap to store the lowest frequency at the root node
+        item = (frequency, id)
+        if len(heap) < 3:
+            heapq.heappush(heap, item)
+        elif frequency > heap[0][0]:
+            heapq.heapreplace(heap, item)
+
+    result = 1
+    for id, frequency in heap:
+        result *= frequency
+    return result
+
+day1_ids = """
+57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76
+"""
+
+if __name__ == "__main__":
+    print(solution(day1_ids))
